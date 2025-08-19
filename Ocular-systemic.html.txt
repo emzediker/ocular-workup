@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ocular Manifestations Order Builder & Referral Letter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.35; padding: 24px; background: #f3f4f6; }
+    h2 { margin: 0 0 .5rem; }
+    label { font-weight: 500; }
+    button { cursor: pointer; border: 1px solid #e5e7eb; border-radius: 10px; padding: .45rem .7rem; font-size: 15px; }
+    textarea { width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .assocPanel, .testsPanel, #order_box, #letter_box { margin-bottom: 10px; }
+    .assocPanel, .testsPanel, #order_box, #letter_box { border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; background: #fff; }
+    .assocPanel[style*="display:block"], .testsPanel[style*="display:block"] { background: #f8fafc; color: #6b7280; }
+    .testsPanel ul { list-style: none; padding-left: 0; margin: .25rem 0 .25rem 1.1rem; }
+    .action-bar { display: flex; gap: .5rem; flex-wrap: wrap; margin: 6px 0 12px; }
+    .order-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .tip { font-size: 12px; color: #6b7280; margin-top: 6px; }
+    .referral-bar { margin-top: 8px; }
+  </style>
+</head>
+<body>
+<div>
+  <h2>Ocular Manifestations (select up to three)</h2>
+  <!-- Selectors -->
+  <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:8px">
+    <div>
+      <label for="ocular1"><strong>Issue 1:</strong></label>
+      <select id="ocular1" style="width:100%;padding:8px;margin-top:6px">
+        <option value="">-- Select ocular manifestation --</option>
+        <option value="dryeye">Dry eye (inflammatory/KCS)</option>
+        <option value="episcleritis">Episcleritis (simple or nodular)</option>
+        <option value="uveitis_g">Anterior uveitis — granulomatous</option>
+        <option value="uveitis_ng">Anterior uveitis — non-granulomatous</option>
+        <option value="scleritis">Scleritis (diffuse/nodular/necrotizing)</option>
+        <option value="retinal_vasculitis">Retinal vasculitis</option>
+        <option value="optic_neuritis">Optic neuritis</option>
+      </select>
+    </div>
+    <div>
+      <label for="ocular2"><strong>Issue 2 (optional):</strong></label>
+      <select id="ocular2" style="width:100%;padding:8px;margin-top:6px">
+        <option value="">-- Select ocular manifestation --</option>
+        <option value="dryeye">Dry eye (inflammatory/KCS)</option>
+        <option value="episcleritis">Episcleritis (simple or nodular)</option>
+        <option value="uveitis_g">Anterior uveitis — granulomatous</option>
+        <option value="uveitis_ng">Anterior uveitis — non-granulomatous</option>
+        <option value="scleritis">Scleritis (diffuse/nodular/necrotizing)</option>
+        <option value="retinal_vasculitis">Retinal vasculitis</option>
+        <option value="optic_neuritis">Optic neuritis</option>
+      </select>
+    </div>
+    <div>
+      <label for="ocular3"><strong>Issue 3 (optional):</strong></label>
+      <select id="ocular3" style="width:100%;padding:8px;margin-top:6px">
+        <option value="">-- Select ocular manifestation --</option>
+        <option value="dryeye">Dry eye (inflammatory/KCS)</option>
+        <option value="episcleritis">Episcleritis (simple or nodular)</option>
+        <option value="uveitis_g">Anterior uveitis — granulomatous</option>
+        <option value="uveitis_ng">Anterior uveitis — non-granulomatous</option>
+        <option value="scleritis">Scleritis (diffuse/nodular/necrotizing)</option>
+        <option value="retinal_vasculitis">Retinal vasculitis</option>
+        <option value="optic_neuritis">Optic neuritis</option>
+      </select>
+    </div>
+  </div>
+  <!-- Action buttons -->
+  <div class="action-bar">
+    <button id="btnAssoc" style="background:#4f46e5;color:#fff">Submit (Associations)</button>
+    <button id="btnTests" style="background:#10b981;color:#fff">Show Tests (Bloodwork/Imaging)</button>
+    <button id="btnClear" style="background:#f3f4f6">Clear</button>
+    <button id="btnAddTests" style="background:#2563eb;color:#fff">Add Selected Tests</button>
+    <button id="btnUncheck" style="background:#f59e0b;color:#111827">Uncheck Visible</button>
+  </div>
+  <!-- Associations Panels -->
+  <div id="assoc_none" class="assocPanel" style="display:block;background:#f8fafc;color:#6b7280;">
+    Select one or more ocular manifestations and click <strong>Submit (Associations)</strong>.
+  </div>
+  <div id="assoc_dryeye" class="assocPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Top systemic associations: Dry eye (inflammatory/KCS)</h3>
+    <ul>
+      <li>Sjögren’s syndrome</li><li>Rheumatoid arthritis</li><li>Systemic lupus erythematosus</li><li>Thyroid eye disease</li><li>Sarcoidosis</li>
+    </ul>
+  </div>
+  <div id="assoc_episcleritis" class="assocPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Top systemic associations: Episcleritis</h3>
+    <ul>
+      <li>Rheumatoid arthritis</li><li>Systemic lupus erythematosus</li><li>Inflammatory bowel disease</li><li>Ankylosing spondylitis</li><li>Psoriatic arthritis</li>
+    </ul>
+  </div>
+  <div id="assoc_uveitis_g" class="assocPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Top systemic associations: Anterior uveitis — granulomatous</h3>
+    <ul>
+      <li>Sarcoidosis</li><li>Vogt–Koyanagi–Harada</li><li>Sympathetic ophthalmia</li><li>Tuberculosis</li>
+    </ul>
+  </div>
+  <div id="assoc_uveitis_ng" class="assocPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Top systemic associations: Anterior uveitis — non-granulomatous</h3>
+    <ul>
+      <li>HLA-B27 spondyloarthropathy (AS/IBD/PSA)</li><li>Juvenile idiopathic arthritis</li><li>Behçet’s disease</li><li>Systemic lupus erythematosus</li><li>Multiple sclerosis</li>
+    </ul>
+  </div>
+  <div id="assoc_scleritis" class="assocPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Top systemic associations: Scleritis</h3>
+    <ul>
+      <li>Rheumatoid arthritis</li><li>Granulomatosis with polyangiitis (GPA)</li><li>Relapsing polychondritis</li><li>Systemic lupus erythematosus</li>
+    </ul>
+  </div>
+  <div id="assoc_retinal_vasculitis" class="assocPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Top systemic associations: Retinal vasculitis</h3>
+    <ul>
+      <li>Behçet’s disease</li><li>Systemic lupus erythematosus</li><li>Granulomatosis with polyangiitis (GPA)</li><li>Multiple sclerosis</li><li>Sarcoidosis</li>
+    </ul>
+  </div>
+  <div id="assoc_optic_neuritis" class="assocPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Top systemic associations: Optic neuritis</h3>
+    <ul>
+      <li>Multiple sclerosis</li><li>Neuromyelitis optica spectrum disorder (AQP4)</li><li>MOG-associated disease</li><li>Systemic lupus erythematosus</li><li>Sarcoidosis</li><li>Lyme disease</li><li>Syphilis</li>
+    </ul>
+  </div>
+  <!-- Tests Panels -->
+  <div id="tests_none" class="testsPanel" style="display:block;background:#f8fafc;color:#6b7280;margin:10px 0">
+    Select one or more ocular manifestations and click <strong>Show Tests</strong> to see a starter bloodwork/imaging list. Check the boxes to build an order list.
+  </div>
+  <!-- DRY EYE -->
+  <div id="tests_dryeye" class="testsPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Starter bloodwork: Dry eye (inflammatory/KCS)</h3>
+    <ul>
+      <li><label><input type="checkbox" data-test="CBC / ESR / CRP" data-note="inflammation (non-specific)"> CBC / ESR / CRP — inflammation (non-specific)</label></li>
+      <li><label><input type="checkbox" data-test="ANA" data-note="SLE / Sjögren’s"> ANA — systemic lupus erythematosus / Sjögren’s</label></li>
+      <li><label><input type="checkbox" data-test="RF" data-note="Rheumatoid arthritis"> RF — rheumatoid arthritis</label></li>
+      <li><label><input type="checkbox" data-test="Anti-SSA (Ro)" data-note="Sjögren’s"> Anti-SSA (Ro) — Sjögren’s</label></li>
+      <li><label><input type="checkbox" data-test="Anti-SSB (La)" data-note="Sjögren’s"> Anti-SSB (La) — Sjögren’s</label></li>
+      <li><label><input type="checkbox" data-test="Thyroid panel (TSH, T3/T4, TPO)" data-note="Thyroid disease"> Thyroid panel (TSH, T3/T4, TPO) — thyroid disease (Hashimoto/Graves)</label></li>
+      <li><label><input type="checkbox" data-test="ACE" data-note="Sarcoidosis"> ACE — sarcoidosis</label></li>
+      <li><label><input type="checkbox" data-test="Lysozyme" data-note="Sarcoidosis"> Lysozyme — sarcoidosis</label></li>
+    </ul>
+  </div>
+  <!-- EPISCLERITIS -->
+  <div id="tests_episcleritis" class="testsPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Starter bloodwork: Episcleritis</h3>
+    <ul>
+      <li><label><input type="checkbox" data-test="CBC / ESR / CRP" data-note="inflammation (non-specific)"> CBC / ESR / CRP — inflammation (non-specific)</label></li>
+      <li><label><input type="checkbox" data-test="RF" data-note="Rheumatoid arthritis"> RF — rheumatoid arthritis</label></li>
+      <li><label><input type="checkbox" data-test="ANA" data-note="SLE"> ANA — systemic lupus erythematosus</label></li>
+      <li><label><input type="checkbox" data-test="HLA-B27" data-note="Spondyloarthropathy"> HLA-B27 — spondyloarthropathy (AS/IBD/psoriatic arthritis)</label></li>
+    </ul>
+  </div>
+  <!-- UVEITIS (GRANULOMATOUS) -->
+  <div id="tests_uveitis_g" class="testsPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Starter bloodwork: Anterior uveitis — granulomatous</h3>
+    <ul>
+      <li><label><input type="checkbox" data-test="CBC / ESR / CRP" data-note="inflammation (non-specific)"> CBC / ESR / CRP — inflammation (non-specific)</label></li>
+      <li><label><input type="checkbox" data-test="RPR / VDRL" data-note="Syphilis"> RPR / VDRL — syphilis</label></li>
+      <li><label><input type="checkbox" data-test="Chest X-ray" data-note="Sarcoidosis / TB"> Chest X-ray — sarcoidosis / tuberculosis</label></li>
+      <li><label><input type="checkbox" data-test="ACE" data-note="Sarcoidosis"> ACE — sarcoidosis</label></li>
+      <li><label><input type="checkbox" data-test="Lysozyme" data-note="Sarcoidosis"> Lysozyme — sarcoidosis</label></li>
+      <li><label><input type="checkbox" data-test="TB test (PPD or Quantiferon)" data-note="Tuberculosis"> TB test (PPD or Quantiferon) — tuberculosis</label></li>
+    </ul>
+  </div>
+  <!-- UVEITIS (NON-GRANULOMATOUS) -->
+  <div id="tests_uveitis_ng" class="testsPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Starter bloodwork: Anterior uveitis — non-granulomatous</h3>
+    <ul>
+      <li><label><input type="checkbox" data-test="CBC / ESR / CRP" data-note="inflammation (non-specific)"> CBC / ESR / CRP — inflammation (non-specific)</label></li>
+      <li><label><input type="checkbox" data-test="RPR / VDRL" data-note="Syphilis"> RPR / VDRL — syphilis</label></li>
+      <li><label><input type="checkbox" data-test="HLA-B27" data-note="Spondyloarthropathy"> HLA-B27 — spondyloarthropathy (AS/IBD/psoriatic arthritis)</label></li>
+      <li><label><input type="checkbox" data-test="ANA" data-note="SLE / JIA"> ANA — SLE / JIA</label></li>
+      <li><label><input type="checkbox" data-test="Lyme serology" data-note="Lyme disease (exposure-based)"> Lyme serology (exposure-based) — Lyme disease</label></li>
+    </ul>
+  </div>
+  <!-- SCLERITIS -->
+  <div id="tests_scleritis" class="testsPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Starter bloodwork: Scleritis</h3>
+    <ul>
+      <li><label><input type="checkbox" data-test="CBC / ESR / CRP" data-note="inflammation (non-specific)"> CBC / ESR / CRP — inflammation (non-specific)</label></li>
+      <li><label><input type="checkbox" data-test="ANCA" data-note="GPA (vasculitis)"> ANCA — granulomatosis with polyangiitis (GPA)</label></li>
+      <li><label><input type="checkbox" data-test="RF" data-note="Rheumatoid arthritis"> RF — rheumatoid arthritis</label></li>
+      <li><label><input type="checkbox" data-test="ANA" data-note="SLE"> ANA — systemic lupus erythematosus</label></li>
+      <li><label><input type="checkbox" data-test="TB test (PPD or Quantiferon)" data-note="Tuberculosis"> TB test (PPD or Quantiferon) — tuberculosis</label></li>
+    </ul>
+  </div>
+  <!-- RETINAL VASCULITIS -->
+  <div id="tests_retinal_vasculitis" class="testsPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Starter bloodwork: Retinal vasculitis</h3>
+    <ul>
+      <li><label><input type="checkbox" data-test="CBC / ESR / CRP" data-note="inflammation (non-specific)"> CBC / ESR / CRP — inflammation (non-specific)</label></li>
+      <li><label><input type="checkbox" data-test="ANA" data-note="SLE"> ANA — systemic lupus erythematosus</label></li>
+      <li><label><input type="checkbox" data-test="ANCA" data-note="GPA (vasculitis)"> ANCA — granulomatosis with polyangiitis (GPA)</label></li>
+      <li><label><input type="checkbox" data-test="Chest X-ray" data-note="Sarcoidosis / TB"> Chest X-ray — sarcoidosis / tuberculosis</label></li>
+      <li><label><input type="checkbox" data-test="ACE" data-note="Sarcoidosis"> ACE — sarcoidosis</label></li>
+      <li><label><input type="checkbox" data-test="MRI brain/orbits" data-note="MS (if neuro signs)"> MRI brain/orbits (if neuro symptoms) — multiple sclerosis (if demyelinating signs)</label></li>
+      <li><label><input type="checkbox" data-test="RPR / VDRL" data-note="Syphilis"> RPR / VDRL — syphilis</label></li>
+    </ul>
+  </div>
+  <!-- OPTIC NEURITIS -->
+  <div id="tests_optic_neuritis" class="testsPanel" style="display:none">
+    <h3 style="margin:.2rem 0 .4rem 0;font-size:16px">Starter bloodwork: Optic neuritis</h3>
+    <ul>
+      <li><label><input type="checkbox" data-test="CBC / ESR / CRP" data-note="inflammation (non-specific)"> CBC / ESR / CRP — inflammation (non-specific)</label></li>
+      <li><label><input type="checkbox" data-test="RPR / VDRL" data-note="Syphilis"> RPR / VDRL — syphilis</label></li>
+      <li><label><input type="checkbox" data-test="ANA ± anti-dsDNA" data-note="SLE"> ANA ± anti-dsDNA — systemic lupus erythematosus</label></li>
+      <li><label><input type="checkbox" data-test="AQP4-IgG (NMOSD)" data-note="NMOSD"> AQP4-IgG (NMOSD) — neuromyelitis optica spectrum disorder</label></li>
+      <li><label><input type="checkbox" data-test="Anti-MOG IgG" data-note="MOGAD"> Anti-MOG IgG — MOG-associated disease</label></li>
+      <li><label><input type="checkbox" data-test="Chest X-ray" data-note="Sarcoidosis / TB"> Chest X-ray — sarcoidosis / tuberculosis</label></li>
+      <li><label><input type="checkbox" data-test="ACE" data-note="Sarcoidosis"> ACE — sarcoidosis</label></li>
+      <li><label><input type="checkbox" data-test="Lysozyme" data-note="Sarcoidosis"> Lysozyme — sarcoidosis</label></li>
+      <li><label><input type="checkbox" data-test="Lyme serology" data-note="Lyme disease (exposure-based)"> Lyme serology (exposure-based) — Lyme disease</label></li>
+      <li><label><input type="checkbox" data-test="MRI brain/orbits" data-note="MS / demyelination"> MRI brain/orbits — multiple sclerosis / demyelination</label></li>
+    </ul>
+  </div>
+  <!-- Order builder / Copy box -->
+  <div id="order_box" style="display:none;background:#f8fafc;margin-top:12px">
+    <div class="order-title">
+      <h3 style="margin:0;font-size:16px">Selected tests (<span id="order_count">0</span>)</h3>
+      <button id="btnCopyOrder" style="background:#111827;color:#fff;border-radius:8px;">Copy to clipboard</button>
+    </div>
+    <textarea id="order_list" rows="8"></textarea>
+    <div class="tip">
+      Tip: You can reopen panels, check more items, and press <strong>Add Selected Tests</strong> again—duplicates are removed automatically.
+    </div>
+  </div>
+  <!-- Referral Letter Builder -->
+  <div id="letter_box" style="display:none;margin-top:12px">
+    <div class="order-title">
+      <h3 style="margin:0;font-size:16px">Referral Letter</h3>
+      <button id="btnCopyLetter" style="background:#111827;color:#fff;border-radius:8px;">Copy to clipboard</button>
+    </div>
+    <textarea id="letter_text" rows="14" style="font-family:ui-serif,Georgia,serif"></textarea>
+  </div>
+  <!-- Generate Referral Letter Button -->
+  <div class="referral-bar">
+    <button id="btnGenLetter" style="background:#9333ea;color:#fff;">Generate Referral Letter</button>
+  </div>
+</div>
+<script>
+(function(){
+  // Helper: show/hide panels by id
+  function showPanels(panelPrefix, values) {
+    var panels = document.querySelectorAll('.' + panelPrefix + 'Panel');
+    panels.forEach(function(p) { p.style.display = 'none'; });
+    if (!values.length) {
+      document.getElementById(panelPrefix + '_none').style.display = 'block';
+      return;
+    }
+    var seen = {};
+    values.forEach(function(v){
+      if (!seen[v]) {
+        seen[v] = 1;
+        var p = document.getElementById(panelPrefix + '_' + v);
+        if (p) p.style.display = 'block';
+      }
+    });
+  }
+  // Associations button
+  document.getElementById('btnAssoc').onclick = function() {
+    var vals = [ocular1.value, ocular2.value, ocular3.value].filter(Boolean);
+    showPanels('assoc', vals);
+  };
+  // Show Tests button
+  document.getElementById('btnTests').onclick = function() {
+    var vals = [ocular1.value, ocular2.value, ocular3.value].filter(Boolean);
+    showPanels('tests', vals);
+  };
+  // Clear button
+  document.getElementById('btnClear').onclick = function() {
+    ocular1.value = ''; ocular2.value = ''; ocular3.value = '';
+    document.querySelectorAll('.assocPanel').forEach(function(p){ p.style.display='none'; });
+    document.querySelectorAll('.testsPanel').forEach(function(p){
+      p.style.display='none';
+      p.querySelectorAll('input[type=checkbox]').forEach(function(cb){ cb.checked=false; });
+    });
+    assoc_none.style.display='block'; tests_none.style.display='block';
+    document.getElementById('order_box').style.display='none';
+    document.getElementById('order_list').value='';
+    document.getElementById('order_count').textContent='0';
+    document.getElementById('letter_box').style.display='none';
+    document.getElementById('letter_text').value='';
+  };
+  // Add Selected Tests button
+  document.getElementById('btnAddTests').onclick = function() {
+    var visiblePanels = Array.prototype.slice.call(document.querySelectorAll('.testsPanel')).filter(function(p){return p.style.display!=='none';});
+    if (!visiblePanels.length) { tests_none.style.display='block'; return; }
+    var picked=[], seen={};
+    visiblePanels.forEach(function(p){
+      var cbs = p.querySelectorAll('input[type=checkbox]:checked');
+      for(var i=0;i<cbs.length;i++){
+        var t = cbs[i].getAttribute('data-test');
+        var note = cbs[i].getAttribute('data-note') || '';
+        var line = t + (note ? (' — '+note) : '');
+        if (!seen[t]) { seen[t]=1; picked.push(line); }
+      }
+    });
+    var box = document.getElementById('order_box');
+    var out = document.getElementById('order_list');
+    if (!picked.length) { box.style.display='block'; out.value='(No tests selected)'; document.getElementById('order_count').textContent='0'; return; }
+    var existing = out.value.split(/\n/).filter(function(s){return s.trim().length>0 && s!=='(No tests selected)';});
+    var all = existing.concat(picked);
+    var dedupSeen={}, final=[];
+    all.forEach(function(line){
+      var name = line.split(' — ')[0].trim();
+      if (!dedupSeen[name]) { dedupSeen[name]=1; final.push(line); }
+    });
+    out.value = final.join('\n');
+    document.getElementById('order_count').textContent = final.length.toString();
+    box.style.display='block';
+  };
+  // Uncheck Visible button
+  document.getElementById('btnUncheck').onclick = function() {
+    var visiblePanels = Array.prototype.slice.call(document.querySelectorAll('.testsPanel')).filter(function(p){return p.style.display!=='none';});
+    visiblePanels.forEach(function(p){ p.querySelectorAll('input[type=checkbox]').forEach(function(cb){ cb.checked=false; }); });
+  };
+  // Copy to clipboard (order)
+  document.getElementById('btnCopyOrder').onclick = function() {
+    var ta = document.getElementById('order_list'); ta.focus(); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+  };
+  // Copy to clipboard (letter)
+  document.getElementById('btnCopyLetter').onclick = function() {
+    var ta = document.getElementById('letter_text'); ta.focus(); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+  };
+  // Referral letter button
+  document.getElementById('btnGenLetter').onclick = function() {
+    var issues = [ocular1.value, ocular2.value, ocular3.value].filter(Boolean);
+    var issueLabels = issues.map(function(v){
+      var opt = document.querySelector('option[value='+v+']'); return opt?opt.textContent:v;
+    });
+    var issueText = issueLabels.length?issueLabels.join(', '):'[no ocular presentation selected]';
+    var testToConds = {
+      'ANA':['Systemic lupus erythematosus','Sjögren’s syndrome'],
+      'ANA ± anti-dsDNA':['Systemic lupus erythematosus'],
+      'RF':['Rheumatoid arthritis'],
+      'Anti-SSA (Ro)':['Sjögren’s syndrome'],
+      'Anti-SSB (La)':['Sjögren’s syndrome'],
+      'Thyroid panel (TSH, T3/T4, TPO)':['Thyroid disease'],
+      'ACE':['Sarcoidosis'],
+      'Lysozyme':['Sarcoidosis'],
+      'HLA-B27':['Spondyloarthropathy'],
+      'RPR / VDRL':['Syphilis'],
+      'Chest X-ray':['Sarcoidosis','Tuberculosis'],
+      'TB test (PPD or Quantiferon)':['Tuberculosis'],
+      'ANCA':['Granulomatosis with polyangiitis'],
+      'MRI brain/orbits':['Multiple sclerosis'],
+      'AQP4-IgG (NMOSD)':['Neuromyelitis optica spectrum disorder'],
+      'Anti-MOG IgG':['MOG-associated disease'],
+      'Lyme serology':['Lyme disease'],
+      'CBC / ESR / CRP':[]
+    };
+    function extractTestName(line){
+      var name=line.split(' — ')[0].trim();
+      return name;
+    }
+    var checked = [].slice.call(document.querySelectorAll('.testsPanel input[type=checkbox]:checked'));
+    var pickedNames=[], pickedLines=[], seenBW={};
+    for(var i=0;i<checked.length;i++){
+      var t=checked[i].getAttribute('data-test'); if(!seenBW[t]){ seenBW[t]=1; pickedNames.push(t); }
+      var note=checked[i].getAttribute('data-note')||'';
+      pickedLines.push(t + (note?(' — '+note):''));
+    }
+    if(!pickedNames.length){
+      var existing=document.getElementById('order_list').value.trim();
+      if(existing.length){
+        var lines=existing.split(/\n/).filter(function(s){return s.trim().length>0 && s!=='(No tests selected)';});
+        for(var j=0;j<lines.length;j++){
+          var key=extractTestName(lines[j]);
+          if(!seenBW[key]){ seenBW[key]=1; pickedNames.push(key); }
+          pickedLines.push(lines[j]);
+        }
+      }
+    }
+    var bwText=pickedLines.length?pickedLines.join('; '):'[no bloodwork selected]';
+    var condSeen={}, conds=[];
+    for(var k=0;k<pickedNames.length;k++){
+      var key=pickedNames[k];
+      var arr=testToConds[key]||[];
+      for(var m=0;m<arr.length;m++){
+        var c=arr[m];
+        if(c && !condSeen[c]){ condSeen[c]=1; conds.push(c); }
+      }
+    }
+    var sysText=conds.length?conds.join(', '):'[systemic conditions not listed]';
+    var letter='Dear Referral Partner,\n\n';
+    letter+='I had the pleasure of examining a now mutual patient for his or her ocular presentation of '+issueText+'. ';
+    letter+='Based on the clinical findings, I suspect systemic involvement. ';
+    letter+='I have ordered the following bloodwork: '+bwText+' to rule out the potential for '+sysText+'. ';
+    letter+='I plan to establish care with the appropriate specialty and will forward the bloodwork results to you, ';
+    letter+='or have advised the patient to bring the results to their appointment with you.\n\n';
+    letter+='Thank you for your care of this patient. If there are any questions please reach out to my office.\n\n';
+    letter+='Sincerely,\n[Your Name], OD';
+    document.getElementById('letter_text').value=letter;
+    document.getElementById('letter_box').style.display='block';
+  };
+})();
+</script>
+</body>
+</html>
